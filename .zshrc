@@ -188,24 +188,6 @@ if [ -f "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]; 
   source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 fi
 
-# Changed from z.lua to zoxide, as it's more maintaned
-# smarter cd command, it remembers which directories you use most
-# frequently, so you can "jump" to them in just a few keystrokes.
-# https://github.com/ajeetdsouza/zoxide
-# https://github.com/skywind3000/z.lua
-if command -v zoxide &>/dev/null; then
-  eval "$(zoxide init zsh)"
-
-  alias cd='z'
-  # Alias below is same as 'cd -', takes to the previous directory
-  alias cdd='z -'
-
-  #Since I migrated from z.lua, I can import my data
-  # zoxide import --from=z "$HOME/.zlua" --merge
-
-  # Useful commands
-  # z foo<SPACE><TAB>  # show interactive completions
-fi
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:/Users/ktsierra/.lmstudio/bin"
 # End of LM Studio CLI section
@@ -258,3 +240,26 @@ export PATH="$BUN_INSTALL/bin:$PATH"
     DYLD_LIBRARY_PATH="/opt/homebrew/opt/expat/lib" command aws "$@"
   }
 export PATH="$HOME/.local/bin:$PATH"
+
+# Changed from z.lua to zoxide, as it's more maintaned
+# smarter cd command, it remembers which directories you use most
+# frequently, so you can "jump" to them in just a few keystrokes.
+# https://github.com/ajeetdsouza/zoxide
+# https://github.com/skywind3000/z.lua
+#
+# NOTE: zoxide must be initialized at the very END of this file. It checks
+# whether PATH/hooks change after init and warns (the "configuration issue"
+# doctor message) if anything else runs afterward. Keep this block last.
+if command -v zoxide &>/dev/null; then
+  eval "$(zoxide init zsh)"
+
+  alias cd='z'
+  # Alias below is same as 'cd -', takes to the previous directory
+  alias cdd='z -'
+
+  #Since I migrated from z.lua, I can import my data
+  # zoxide import --from=z "$HOME/.zlua" --merge
+
+  # Useful commands
+  # z foo<SPACE><TAB>  # show interactive completions
+fi
