@@ -110,7 +110,6 @@ This configuration uses `lazy.nvim` to manage plugins. Key plugins include:
 - **`L3MON4D3/LuaSnip`**: Snippet engine.
 - **`stevearc/conform.nvim`**: Code formatter.
 - **`mfussenegger/nvim-lint`**: Code linter.
-- **`github/copilot.vim`**: AI-powered code completion.
 - **`nvimdev/dashboard-nvim`**: Startup dashboard.
 - **`echasnovski/mini.nvim`**: Collection of small, useful plugins (statusline, text objects, etc.).
 - **`nvim-telescope/telescope.nvim`**: Fuzzy finder.

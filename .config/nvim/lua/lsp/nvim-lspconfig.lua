@@ -4,7 +4,8 @@ return {
   event = { 'UIEnter' },
   dependencies = {
     -- Automatically install LSPs and related tools to stdpath for Neovim
-    { 'mason-org/mason.nvim', opts = {} },
+    -- Not lazy: linters and formatters need mason's bin on PATH before the first buffer opens
+    { 'mason-org/mason.nvim', lazy = false, opts = {} },
     { 'WhoIsSethDaniel/mason-tool-installer.nvim', event = 'VimEnter' },
     'b0o/SchemaStore.nvim',
     'saghen/blink.cmp',
@@ -239,7 +240,6 @@ return {
 
     vim.list_extend(mason_ensure_installed, {
       'stylua', -- Used to format Lua code
-      'luacheck',
       'markdownlint-cli2',
       'eslint_d',
       'prettierd',

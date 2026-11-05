@@ -2,7 +2,8 @@ return {
   -- Highlight, edit, and navigate code
   'nvim-treesitter/nvim-treesitter',
   build = ':TSUpdate',
-  event = 'VeryLazy',
+  -- Not lazy: unsupported upstream, and the FileType autocmd must exist before the first buffer opens
+  lazy = false,
   config = function()
     local filetypes = {
       'bash',

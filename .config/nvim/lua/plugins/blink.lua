@@ -45,13 +45,6 @@ return {
         end, { silent = true })
       end,
     },
-    -- {
-    --   'fang2hou/blink-copilot',
-    --   version = '*',
-    --   dependencies = {
-    --     'github/copilot.vim',
-    --   },
-    -- },
     'folke/lazydev.nvim',
   },
   --- @module 'blink.cmp'
@@ -101,30 +94,11 @@ return {
     },
 
     sources = {
-      default = { 'lsp', 'path', 'snippets', 'lazydev', 'buffer' --[[ , 'copilot' ]] },
+      default = { 'lsp', 'path', 'snippets', 'lazydev', 'buffer' },
       providers = {
         lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
         path = { score_offset = 3 },
         lsp = { score_offset = 0 },
-        -- copilot = {
-        --   name = 'copilot',
-        --   module = 'blink-copilot',
-        --   score_offset = 100,
-        --   async = true,
-        --   enabled = function()
-        --     -- Check if we're in "manual copilot mode"
-        --     return vim.g.blink_copilot_manual_mode == true
-        --   end,
-        --   opts = {
-        --     max_completions = 3,
-        --     max_attempts = 4,
-        --     debounce = 500, ---@type integer | false
-        --     auto_refresh = {
-        --       backward = false, -- Disable auto refresh
-        --       forward = false, -- Disable auto refresh
-        --     },
-        --   },
-        -- },
         snippets = {
           -- disable snippets when typing a word that ends with a dot or colon
           -- this is for no clutter when typing chains like `vim.api.nvim_get_current_line()`
@@ -161,29 +135,9 @@ return {
   config = function(_, opts)
     require('blink.cmp').setup(opts)
 
-    -- Initialize copilot manual mode as false
-    vim.g.blink_copilot_manual_mode = false
-
-    -- Manual trigger for copilot
+    -- Manual trigger for completion
     vim.keymap.set({ 'i', 's' }, '<C-Space>', function()
-      -- Enable copilot temporarily
-      vim.g.blink_copilot_manual_mode = true
-
-      -- Trigger completion
       require('blink.cmp').show()
-    end, { desc = 'Show Copilot completions' })
-
-    -- Disable copilot mode when menu closes or leaving insert mode
-    vim.api.nvim_create_autocmd('User', {
-      pattern = 'BlinkCmpMenuClose',
-      callback = function()
-        vim.g.blink_copilot_manual_mode = false
-      end,
-    })
-    vim.api.nvim_create_autocmd('InsertLeave', {
-      callback = function()
-        vim.g.blink_copilot_manual_mode = false
-      end,
-    })
+    end, { desc = 'Show completions' })
   end,
 }

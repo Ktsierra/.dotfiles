@@ -71,8 +71,8 @@ require('lazy').setup({
   -- Autocompletion
   require 'plugins.blink',
 
-  -- AI
-  require 'plugins.ai.copilot',
+  -- Markdown
+  require 'plugins.render-markdown',
 
   -- Formatters
   require 'plugins.conform',

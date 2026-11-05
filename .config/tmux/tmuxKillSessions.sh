@@ -15,8 +15,9 @@
 # the /opt/homebrew/bin dir. So it will not run the tmux ls command
 export PATH="/opt/homebrew/bin:$PATH"
 
-# I make this slightly lower than the LaunchAgent interval
-TOO_OLD_THRESHOLD_MIN=110
+# Kill detached sessions inactive for over 24 hours. This is independent of how
+# often the LaunchAgent runs (every 2 hours, see INTERVAL_SEC in .zshrc)
+TOO_OLD_THRESHOLD_MIN=1440
 TMUX_LOG_PATH="/tmp/tmuxKillSessions.log"
 
 NOW=$(($(date +%s)))
