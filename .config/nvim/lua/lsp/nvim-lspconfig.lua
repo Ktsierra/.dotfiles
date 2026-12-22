@@ -243,6 +243,9 @@ return {
       'markdownlint-cli2',
       'eslint_d',
       'prettierd',
+      -- Not enabled as a server: it bundles TypeScript 6, whose tsserver typescript-tools.nvim falls back to
+      -- when a project has none (TypeScript 7+ no longer ships tsserver)
+      'typescript-language-server',
       -- You can add other tools here that you want Mason to install
     })
 
